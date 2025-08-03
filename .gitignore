@@ -1,0 +1,8 @@
+bim/
+obj/
+*.user
+*.suo
+*.log
+*.tmp
+*.cache
+*.vscode/
