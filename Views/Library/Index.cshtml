@@ -1,0 +1,63 @@
+﻿@using activity.Models
+@model activity.Models.Archive
+
+<h1>MY LIBRARY</h1>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Genre</th>
+            <th>Published</th>
+            <th>Received</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model.Library.Books.Take(7))
+        {
+            <tr>
+                <td>@book.Title</td>
+                <td>@book.Author?.Name</td>
+                <td>@book.TypeofGenre</td>
+                <td>@book.Published?.ToString("yyyy-MM-dd")</td>
+                <td>@book.Received?.ToString("yyyy-MM-dd")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<br />
+
+<h1>BORROWERs</h1>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Borrower Name</th>
+            <th>Book Title</th>
+            <th>Author</th>
+            <th>Genre</th>
+            <th>Date Borrowed</th>
+            <th>Date Received</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model.Users)
+        {
+            if (user.Books != null && user.Books.Any())
+            {
+                foreach (var book in user.Books)
+                {
+                    <tr>
+                        <td>@user.NameofUser</td>
+                        <td>@book.Title</td>
+                        <td>@book.Author?.Name</td>
+                        <td>@book.TypeofGenre</td>
+                        <td>@book.Published?.ToString("yyyy-MM-dd")</td>
+                        <td>@book.Received?.ToString("yyyy-MM-dd")</td>
+                    </tr>
+                }
+            }
+        }
+    </tbody>
+</table>
